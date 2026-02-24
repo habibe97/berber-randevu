@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Panel{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="/static/admin.css">
+{% endblock %}
+
+{% block content %}
+<h2>📋 Randevu Yönetimi</h2>
+
+<form method="POST" class="settings">
+    <b>Günlük limit:</b>
+    <input type="number" name="daily_limit" value="{{ daily_limit }}">
+    <button>Kaydet</button>
+</form>
+
+<div class="tools">
+    <input type="text" id="search" placeholder="Ara...">
+    <button onclick="togglePending()">🟡 Sadece Bekleyenler</button>
+</div>
+
+<div class="cards">
+    {% for r in data %}
+    <div class="card" data-status="{{ r[5] }}">
+        <h4>{{ r[1] }}</h4>
+        <p>📞 {{ r[2] }}</p>
+        <p>📅 {{ r[3] }} – ⏰ {{ r[4] }}</p>
+        <span class="badge {{ r[5] }}">{{ r[5] }}</span>
+
+        {% if r[5] == 'pending' %}
+        <a href="/approve/{{ r[0] }}">Onayla</a>
+        <a href="/reject/{{ r[0] }}">Reddet</a>
+        {% endif %}
+        <a href="/delete/{{ r[0] }}">Sil</a>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    const search = document.getElementById("search");
+    const cards = document.querySelectorAll(".card");
+    let onlyPending = false;
+
+    search.addEventListener("keyup", () => {
+        const v = search.value.toLowerCase();
+        cards.forEach(c => {
+            c.style.display = c.innerText.toLowerCase().includes(v) ? "" : "none";
+        });
+    });
+
+    function togglePending() {
+        onlyPending = !onlyPending;
+        cards.forEach(c => {
+            c.style.display = (!onlyPending || c.dataset.status === "pending") ? "" : "none";
+        });
+    }
+</script>
+{% endblock %}

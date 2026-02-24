@@ -1,0 +1,140 @@
+/* ===== GENEL ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+/* ===== AYAR PANELİ ===== */
+.settings {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.settings input {
+    width: 80px;
+    padding: 6px;
+    text-align: center;
+}
+
+.settings button {
+    padding: 8px 14px;
+    background: black;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* ===== ARAÇLAR ===== */
+.tools {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.tools input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.tools button {
+    padding: 10px 16px;
+    background: #111;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* ===== KARTLAR (MOBİL & GENEL) ===== */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 14px;
+    padding: 15px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+}
+
+.card h4 {
+    margin: 0 0 6px;
+}
+
+.card p {
+    margin: 4px 0;
+    font-size: 14px;
+}
+
+/* ===== DURUM ===== */
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 6px;
+}
+
+.pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.approved {
+    background: #d4edda;
+    color: #155724;
+}
+
+.rejected {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* ===== BUTONLAR ===== */
+.card a {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+    color: white;
+}
+
+.card a[href*="approve"] {
+    background: #28a745;
+}
+
+.card a[href*="reject"] {
+    background: #dc3545;
+}
+
+.card a[href*="delete"] {
+    background: #6c757d;
+}
+
+/* ===== MASAÜSTÜ TABLO (OPSİYONEL) ===== */
+/* Eğer ileride tabloyu tekrar açarsak hazır */
+.table-wrap {
+    overflow-x: auto;
+}

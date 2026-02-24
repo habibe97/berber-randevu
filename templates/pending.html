@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Randevu Alındı</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: radial-gradient(circle at top, #222, #000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .card {
+            background: #fff;
+            width: 90%;
+            max-width: 360px;
+            padding: 28px 24px 26px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .45);
+            animation: pop 0.4s ease;
+        }
+
+        @keyframes pop {
+            from {
+                transform: scale(.95);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ✅ TİK */
+        .check {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            background: #22c55e;
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: bounce 0.5s ease;
+        }
+
+        .check::after {
+            content: "";
+            width: 22px;
+            height: 40px;
+            border: solid #fff;
+            border-width: 0 6px 6px 0;
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0% {
+                transform: scale(.8);
+            }
+
+            60% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        h2 {
+            margin: 10px 0 6px;
+            color: #111;
+        }
+
+        p {
+            font-size: 14px;
+            color: #555;
+            margin: 6px 0;
+        }
+
+        .whatsapp {
+            margin-top: 10px;
+            color: #16a34a;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .timer {
+            margin-top: 12px;
+            font-size: 12px;
+            color: #777;
+        }
+    </style>
+
+    <script>
+        setTimeout(() => {
+            window.location.href = "/";
+        }, 3000);
+    </script>
+</head>
+
+<body>
+
+    <div class="card">
+        <div class="check"></div>
+
+        <h2>Randevunuz Alındı</h2>
+        <p>Berber onayladıktan sonra bilgilendirileceksiniz.</p>
+
+        <div class="whatsapp">🔔 WhatsApp’tan haber vereceğiz</div>
+        <div class="timer">⏱️ 3 saniye içinde ana sayfaya yönlendiriliyorsunuz…</div>
+    </div>
+
+</body>
+
+</html>

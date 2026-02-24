@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Uyarı</title>
+
+    <!-- ANA CSS -->
+    <link rel="stylesheet" href="/static/style.css">
+
+    <style>
+        .alert-box {
+            text-align: center;
+        }
+
+        .icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .icon.error {
+            color: #e74c3c;
+        }
+
+        .icon.info {
+            color: #f39c12;
+        }
+
+        .alert-box h2 {
+            margin-bottom: 8px;
+            color: #111;
+        }
+
+        .alert-box p {
+            font-size: 14px;
+            color: #555;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 12px 18px;
+            background: #000;
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background: #222;
+        }
+
+        /* 📱 MOBİL */
+        @media (max-width: 480px) {
+            .container {
+                width: 95%;
+                padding: 30px 20px;
+            }
+
+            .alert-box h2 {
+                font-size: 20px;
+            }
+
+            .alert-box p {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container alert-box">
+
+        {% if phone_block %}
+        <div class="icon error">📵</div>
+        <h2>Aynı gün randevunuz var</h2>
+        <p>Bu telefon numarasıyla<br>aynı gün için zaten randevu alınmış.</p>
+
+        {% elif past_date %}
+        <div class="icon error">⏳</div>
+        <h2>Geçmiş tarih seçilemez</h2>
+        <p>Lütfen ileri bir tarih seçin.</p>
+
+        {% elif sunday_closed %}
+        <div class="icon info">🚫</div>
+        <h2>Pazar günü kapalıyız</h2>
+        <p>Başka bir gün seçebilirsiniz.</p>
+
+        {% elif day_full %}
+        <div class="icon info">📅</div>
+        <h2>Günlük randevu dolu</h2>
+        <p>Bu gün için tüm randevular dolu.</p>
+
+        {% else %}
+        <div class="icon info">⏰</div>
+        <h2>Bu saat dolu</h2>
+        {% if next_time %}
+        <p>🔔 En yakın boş saat: <b>{{ next_time }}</b></p>
+        {% else %}
+        <p>Bugün uygun saat kalmadı.</p>
+        {% endif %}
+        {% endif %}
+
+        <a href="/" class="back-btn">Geri dön</a>
+
+    </div>
+</body>
+
+</html>
